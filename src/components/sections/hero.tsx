@@ -38,6 +38,15 @@ export default function HeroSection() {
 
 			</Card>
 
+			<div className={"relative"}>
+				<p className={"text-xl"}>Test text just to see how the frosted glass reacts</p>
+				<div className={"relative -top-10 left-10 w-full h-full"}>
+					<Card className={"w-full h-40"}>
+
+					</Card>
+				</div>
+			</div>
+
 			{/* Bottom content */}
 			<div>
 				<div className={"flex gap-8 justify-center"}>
