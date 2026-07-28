@@ -1,6 +1,6 @@
 import React from "react";
-import {FrostedGlass} from "@/components/elements/frostedGlass";
 import {tv, VariantProps} from "tailwind-variants";
+import Card from "@/components/elements/card";
 
 const button = tv({
 	base: "px-4 py-2 inline-flex items-center gap-2 cursor-pointer hover:-translate-y-1 transition-transform",
@@ -20,9 +20,9 @@ interface ButtonProps extends ButtonVariants {
 export default function Button({children, ...props}: ButtonProps) {
 	return (
 		<a>
-			<FrostedGlass className={button(props)}>
+			<Card className={button(props)}>
 				{children}
-			</FrostedGlass>
+			</Card>
 		</a>
 	)
 }

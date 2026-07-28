@@ -2,6 +2,7 @@ import {personal} from "@/data/portfolio";
 import Button from "@/components/elements/button";
 import {TbArrowNarrowRight, TbBrandGithub, TbCode, TbCodeblock} from "react-icons/tb";
 import Card from "@/components/elements/card";
+import Carousel, {CarouselItem} from "@/components/elements/carousel";
 
 export default function HeroSection() {
 	return (
@@ -17,7 +18,8 @@ export default function HeroSection() {
 
 					{/* Profile Info */}
 					<div>
-						<h1 className={"text-4xl font-extrabold mb-2 w-fit text-transparent bg-clip-text bg-linear-120 from-indigo-200 via-indigo-400 to-indigo-600"}>{personal.name}</h1>
+						<h1
+							className={"text-4xl font-extrabold mb-2 w-fit text-transparent bg-clip-text bg-linear-120 from-indigo-200 via-indigo-400 to-indigo-600"}>{personal.name}</h1>
 						<h2 className={"text-2xl font-bold mb-4"}>{personal.title}</h2>
 						<h3 className={"text-xl font-bold mb-2"}>{personal.tagline}</h3>
 					</div>
@@ -35,17 +37,12 @@ export default function HeroSection() {
 
 			{/* Project Carousel */}
 			<Card className={"w-full h-40"}>
-
+				<Carousel speed={140} gap={16} className="h-full">
+					<CarouselItem className="w-72 bg-gray-200">Hello</CarouselItem>
+					<CarouselItem className="w-96 bg-gray-300">World</CarouselItem>
+					<CarouselItem className="w-64 bg-gray-400">Nice weather</CarouselItem>
+				</Carousel>
 			</Card>
-
-			<div className={"relative"}>
-				<p className={"text-xl"}>Test text just to see how the frosted glass reacts</p>
-				<div className={"relative -top-10 left-10 w-full h-full"}>
-					<Card className={"w-full h-40"}>
-
-					</Card>
-				</div>
-			</div>
 
 			{/* Bottom content */}
 			<div>

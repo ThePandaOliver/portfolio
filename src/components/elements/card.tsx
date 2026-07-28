@@ -1,14 +1,13 @@
 import {ReactNode} from "react";
-import {FrostedGlass} from "@/components/elements/frostedGlass";
 import {cn} from "@/lib/utils";
 
 export default function Card({ children, className }: { children?: ReactNode, className?: string }) {
   return (
-    <FrostedGlass className={cn(
-      "w-fit h-fit",
+    <div className={cn(
+      "w-fit h-fit bg-black/10 rounded-2xl border border-white/20 backdrop-blur-xl overflow-hidden",
       className
     )}>
       {children}
-    </FrostedGlass>
+    </div>
   );
 }
