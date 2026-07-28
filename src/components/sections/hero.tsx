@@ -2,7 +2,7 @@ import {personal} from "@/data/portfolio";
 import Button from "@/components/elements/button";
 import {TbArrowNarrowRight, TbBrandGithub, TbCode, TbCodeblock} from "react-icons/tb";
 import Card from "@/components/elements/card";
-import Carousel, {CarouselItem} from "@/components/elements/carousel";
+import {ProjectsCarousel} from "@/components/sections/hero.client";
 
 export default function HeroSection() {
 	return (
@@ -37,11 +37,7 @@ export default function HeroSection() {
 
 			{/* Project Carousel */}
 			<Card className={"w-full h-40"}>
-				<Carousel speed={140} gap={16} className="h-full">
-					<CarouselItem className="w-72 bg-gray-200">Hello</CarouselItem>
-					<CarouselItem className="w-96 bg-gray-300">World</CarouselItem>
-					<CarouselItem className="w-64 bg-gray-400">Nice weather</CarouselItem>
-				</Carousel>
+				<ProjectsCarousel />
 			</Card>
 
 			{/* Bottom content */}
