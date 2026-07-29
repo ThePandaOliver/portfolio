@@ -1,7 +1,6 @@
 import React from "react";
-import {tv, VariantProps} from "tailwind-variants";
+import {cn, tv, VariantProps} from "tailwind-variants";
 import Card from "@/components/elements/card";
-import {cn} from "@/lib/utils";
 
 const button = tv({
 	base: "px-4 py-2 inline-flex items-center gap-2 cursor-pointer hover:-translate-y-1 transition-transform",
