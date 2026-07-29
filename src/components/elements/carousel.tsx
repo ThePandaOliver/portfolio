@@ -1,81 +1,103 @@
 "use client";
 
-import React, {
-	useCallback,
-	useEffect,
-	useLayoutEffect,
-	useRef,
-	useState,
-} from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { useAnimationFrame, useReducedMotion } from "motion/react";
 
 interface CarouselProps {
 	children: React.ReactNode;
 	className?: string;
+	/** Pixels per second. 0 pauses, negative reverses direction. Can change at any time. */
 	speed?: number;
-	gap?: number;
-}
-
-interface ActiveItem {
-	id: number;
-	childIndex: number;
-	left: number;
 }
 
 export default function Carousel({
-																	 children,
-																	 className = "",
-																	 speed = 80,
-																	 gap = 16,
-																 }: CarouselProps) {
-	return (
-		<div
-			ref={containerRef}
-			className={`relative overflow-hidden ${className}`}
-			aria-label="Scrolling carousel"
-		>
-			<div className="pointer-events-none absolute invisible -z-10">
-				{childItems.map((item, index) => (
-					<div
-						key={index}
-						ref={(element) => {
-							if (element) {
-								measureElementsRef.current.set(index, element);
-							}
-						}}
-						className="inline-block"
-					>
-						{item}
-					</div>
-				))}
-			</div>
+	children,
+	className = "",
+	speed = 80,
+}: CarouselProps) {
+	const items = React.Children.toArray(children);
 
-			<div className="relative h-full min-h-inherit">
-				{activeItems.map((item) => (
-					<div
-						key={item.id}
-						ref={(element) => {
-							if (element) {
-								itemElementsRef.current.set(item.id, element);
-								element.style.transform = `translateX(${item.left}px)`;
-							}
-						}}
-						className="absolute top-0 left-0 h-full shrink-0"
-					>
-						{childItems[item.childIndex]}
-					</div>
-				))}
+	const containerRef = useRef<HTMLDivElement>(null);
+	const trackRef = useRef<HTMLDivElement>(null);
+	const firstCopyItemRef = useRef<HTMLDivElement>(null);
+	const secondCopyItemRef = useRef<HTMLDivElement>(null);
+
+	// One "period" is the distance from an item to its duplicate in the next
+	// copy. Repeating the list enough times to overflow the container, then
+	// looping the scroll offset by exactly one period, makes the wrap seamless
+	// no matter how many items there are or how wide they render.
+	const [repeatCount, setRepeatCount] = useState(2);
+	const periodRef = useRef(0);
+	const offsetRef = useRef(0);
+
+	const speedRef = useRef(speed);
+	speedRef.current = speed;
+
+	const prefersReducedMotion = useReducedMotion();
+
+	useLayoutEffect(() => {
+		const container = containerRef.current;
+		const firstItem = firstCopyItemRef.current;
+		const secondItem = secondCopyItemRef.current;
+		if (!container || !firstItem || !secondItem || items.length === 0) return;
+
+		const recompute = () => {
+			const period = secondItem.offsetLeft - firstItem.offsetLeft;
+			if (period <= 0) return;
+			periodRef.current = period;
+
+			const containerWidth = container.offsetWidth;
+			const needed = Math.max(2, Math.ceil(containerWidth / period) + 1);
+			setRepeatCount((current) => (current === needed ? current : needed));
+		};
+
+		recompute();
+
+		const observer = new ResizeObserver(recompute);
+		observer.observe(container);
+		observer.observe(firstItem);
+		return () => observer.disconnect();
+	}, [items.length, repeatCount]);
+
+	useAnimationFrame((_, delta) => {
+		const track = trackRef.current;
+		const period = periodRef.current;
+		if (!track || period === 0 || prefersReducedMotion) return;
+
+		offsetRef.current -= (speedRef.current * delta) / 1000;
+		offsetRef.current = ((offsetRef.current % period) + period) % period;
+
+		track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
+	});
+
+	if (items.length === 0) return null;
+
+	return (
+		<div ref={containerRef} className={`overflow-hidden ${className}`}>
+			<div ref={trackRef} className="flex h-full w-max will-change-transform">
+				{Array.from({ length: repeatCount }, (_, copyIndex) =>
+					items.map((item, itemIndex) => {
+						const isFirstCopyFirstItem = copyIndex === 0 && itemIndex === 0;
+						const isSecondCopyFirstItem = copyIndex === 1 && itemIndex === 0;
+						return (
+							<div
+								key={`${copyIndex}-${itemIndex}`}
+								ref={
+									isFirstCopyFirstItem
+										? firstCopyItemRef
+										: isSecondCopyFirstItem
+											? secondCopyItemRef
+											: undefined
+								}
+								className="flex h-full shrink-0"
+								aria-hidden={copyIndex > 0}
+							>
+								{item}
+							</div>
+						);
+					}),
+				)}
 			</div>
 		</div>
 	);
-}
-
-export function CarouselItem({
-															 children,
-															 className = "",
-														 }: {
-	children: React.ReactNode;
-	className?: string;
-}) {
-	return <div className={`h-full shrink-0 ${className}`}>{children}</div>;
 }

@@ -4,7 +4,8 @@ import {cn} from "@/lib/utils";
 export default function Card({ children, className }: { children?: ReactNode, className?: string }) {
   return (
     <div className={cn(
-      "w-fit h-fit bg-black/10 rounded-2xl border border-white/20 backdrop-blur-xl overflow-hidden",
+      "relative isolate w-fit h-fit rounded-2xl border border-white/20 overflow-hidden",
+      "before:absolute before:inset-0 before:-z-10 before:bg-black/10 before:backdrop-blur-xl",
       className
     )}>
       {children}

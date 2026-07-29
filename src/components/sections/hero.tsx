@@ -1,6 +1,6 @@
 import {personal} from "@/data/portfolio";
 import Button from "@/components/elements/button";
-import {TbArrowNarrowRight, TbBrandGithub, TbCode, TbCodeblock} from "react-icons/tb";
+import {TbArrowNarrowRight, TbBrandGithub, TbCode} from "react-icons/tb";
 import Card from "@/components/elements/card";
 import {ProjectsCarousel} from "@/components/sections/hero.client";
 
