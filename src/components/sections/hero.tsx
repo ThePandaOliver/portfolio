@@ -3,6 +3,7 @@ import Button from "@/components/elements/button";
 import {TbArrowNarrowRight, TbBrandGithub, TbCode} from "react-icons/tb";
 import Card from "@/components/elements/card";
 import {ProjectsCarousel} from "@/components/sections/hero.client";
+import {cn} from "tailwind-variants";
 
 export default function HeroSection() {
 	return (
@@ -18,8 +19,10 @@ export default function HeroSection() {
 
 					{/* Profile Info */}
 					<div>
-						<h1
-							className={"text-4xl font-extrabold mb-2 w-fit text-transparent bg-clip-text bg-linear-120 from-indigo-200 via-indigo-400 to-indigo-600"}>{personal.name}</h1>
+						<h1 className={cn(
+							"text-4xl font-extrabold mb-2 w-fit text-transparent bg-clip-text",
+							"bg-linear-120 from-indigo-200 via-indigo-400 to-indigo-600"
+							)}>{personal.name}</h1>
 						<h2 className={"text-2xl font-bold mb-4"}>{personal.title}</h2>
 						<h3 className={"text-xl font-bold mb-2"}>{personal.tagline}</h3>
 					</div>
@@ -27,9 +30,9 @@ export default function HeroSection() {
 
 				{/* Bio */}
 				<Card className={"p-4"}>
-					<p className={"text-xl max-w-200"}>
+					<p className={"text-xl max-w-200 flex flex-col gap-2 text-center"}>
 						{
-							personal.bio.map((item, index) => <span key={index} className={"inline-block mb-1"}>{item}</span>)
+							personal.bio.map((item, index) => <span key={index} className={"inline-block"}>{item}</span>)
 						}
 					</p>
 				</Card>
