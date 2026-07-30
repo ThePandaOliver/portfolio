@@ -39,7 +39,7 @@ export default function HeroSection() {
 			</div>
 
 			{/* Project Carousel */}
-			<Card className={"w-full h-40"}>
+			<Card className={"w-full"}>
 				<ProjectsCarousel />
 			</Card>
 

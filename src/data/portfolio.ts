@@ -81,7 +81,7 @@ export const projects: Project[] = [
     },
     {
         title: "Panda's Extra Details",
-        description: "Adds subtle animations and aesthetic details to Minecraft blocks, making the world feel more alive without compromising performance.",
+        description: "Adds subtle animations and aesthetic details to Minecraft blocks, making the world feel more active.",
         tags: ["Kotlin", "GitHub"],
         href: "https://www.curseforge.com/minecraft/mc-mods/pandas-extra-details",
         badge: "Open Source",
