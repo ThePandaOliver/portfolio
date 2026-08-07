@@ -1,14 +1,10 @@
 "use client"
 
-import Carousel from "@/components/elements/carousel";
+import Carousel from "@/components/carousel";
 import {useState} from "react";
 import {Project, projects} from "@/data/portfolio";
-import Card from "@/components/elements/card";
+import Card from "@/components/card";
 import {cn} from "tailwind-variants";
-
-interface ProjectEntry {
-    imageSrc: string
-}
 
 export function ProjectsCarousel() {
     const [speed, setSpeed] = useState(140)
@@ -35,7 +31,7 @@ function CarouselProject({title, description, href, tags, badge}: Project) {
             <Card
                 className={cn(
                     "carousel-item-inner h-full w-80 transition-transform duration-300 ease-out",
-                    "overflow-hidden p-4 flex flex-col "
+                    "overflow-hidden p-4 flex flex-col"
                 )}>
                 {/* Badge */}
                 {

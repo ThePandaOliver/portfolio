@@ -166,7 +166,7 @@ export default function Carousel({
 									if (isFirstCopyFirstItem) firstCopyItemRef.current = el;
 									if (isSecondCopyFirstItem) secondCopyItemRef.current = el;
 								}}
-								className="flex h-full shrink-0 will-change-transform"
+								className="flex shrink-0 will-change-transform"
 								aria-hidden={copyIndex > 0}
 							>
 								{item}

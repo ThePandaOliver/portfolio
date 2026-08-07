@@ -53,6 +53,24 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@layer components {
+  .eyebrow {
+    color: rgb(147 197 253 / 0.8);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    margin-top: 0.65rem;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+}
+
 /* ── Tailwind Utilities ────────────────────────────────────────────────── */
 @layer utilities {
   .text-fill-transparent {
